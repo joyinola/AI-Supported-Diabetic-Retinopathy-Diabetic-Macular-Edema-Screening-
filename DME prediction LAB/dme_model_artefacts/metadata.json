@@ -1,0 +1,70 @@
+{
+  "thresholds": {
+    "svm": 0.42931700245277266,
+    "lr": 0.6518615792774525,
+    "xgb": 0.6296988725662231,
+    "soft_vote": 0.5074305351018742
+  },
+  "best_model": "soft_vote",
+  "best_dme_f1": 0.8026,
+  "best_roc_auc": 0.9521,
+  "img_size": 288,
+  "rgb_mean": [
+    0.4539,
+    0.2132,
+    0.0722
+  ],
+  "rgb_std": [
+    0.3067,
+    0.1549,
+    0.0693
+  ],
+  "n_pca_components": 374,
+  "combined_feat_dim": 1800,
+  "val_results": {
+    "Accuracy": {
+      "v1 Baseline LR (reference)": 0.9114,
+      "Tuned SVM (default)": 0.9318,
+      "Tuned LR  (default)": 0.9045,
+      "Tuned XGB (default)": 0.8386,
+      "Soft Vote (default)": 0.9295,
+      "Tuned SVM (opt thresh)": 0.9341,
+      "Tuned LR  (opt thresh)": 0.9227,
+      "Tuned XGB (opt thresh)": 0.9023,
+      "Soft Vote (opt thresh)": 0.9318
+    },
+    "Weighted F1": {
+      "v1 Baseline LR (reference)": 0.9124,
+      "Tuned SVM (default)": 0.9287,
+      "Tuned LR  (default)": 0.9079,
+      "Tuned XGB (default)": 0.8464,
+      "Soft Vote (default)": 0.929,
+      "Tuned SVM (opt thresh)": 0.9317,
+      "Tuned LR  (opt thresh)": 0.9227,
+      "Tuned XGB (opt thresh)": 0.8953,
+      "Soft Vote (opt thresh)": 0.9311
+    },
+    "DME F1": {
+      "v1 Baseline LR (reference)": 0.7578,
+      "Tuned SVM (default)": 0.7857,
+      "Tuned LR  (default)": 0.7558,
+      "Tuned XGB (default)": 0.6034,
+      "Soft Vote (default)": 0.7974,
+      "Tuned SVM (opt thresh)": 0.7972,
+      "Tuned LR  (opt thresh)": 0.7821,
+      "Tuned XGB (opt thresh)": 0.6767,
+      "Soft Vote (opt thresh)": 0.8026
+    },
+    "ROC-AUC": {
+      "v1 Baseline LR (reference)": 0.9321,
+      "Tuned SVM (default)": 0.9448,
+      "Tuned LR  (default)": 0.9528,
+      "Tuned XGB (default)": 0.907,
+      "Soft Vote (default)": 0.9521,
+      "Tuned SVM (opt thresh)": 0.9448,
+      "Tuned LR  (opt thresh)": 0.9528,
+      "Tuned XGB (opt thresh)": 0.907,
+      "Soft Vote (opt thresh)": 0.9521
+    }
+  }
+}
