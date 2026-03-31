@@ -144,9 +144,9 @@ This is a multi-component project. Choose your entry point below:
 
 | If you want to... | Go to | Read First |
 |------------------|-------|------------|
-| **Train or evaluate models** | [`ml-model/`](./ml-model/README.md) | `Pre-Processing/README.md` |
-| **Deploy or extend the API** | [`backend/`](./backend/README.md) | `api/README.md` |
-| **Build or customize the mobile app** | [`mobile-app/`](./mobile-app/README.md) | `lib/app/services/README.md` |
+| **Train or evaluate models** | [`ml-model/`](https://github.com/AI-Solution-to-African-s-Low-Resource/Artificial-Intelligence-System-Design-Project-/tree/ML-Model) | `Pre-Processing/README.md` |
+| **Deploy or extend the API** | [`backend/`](https://github.com/AI-Solution-to-African-s-Low-Resource/Artificial-Intelligence-System-Design-Project-/tree/Backend) | `api/README.md` |
+| **Build or customize the mobile app** | [`mobile-app/`](https://github.com/AI-Solution-to-African-s-Low-Resource/Artificial-Intelligence-System-Design-Project-/tree/Mobile-APP) | `lib/app/services/README.md` |
 | **Run end-to-end testing** | See [Integration Flow](#-integration-flow) | This README |
 
 ---
