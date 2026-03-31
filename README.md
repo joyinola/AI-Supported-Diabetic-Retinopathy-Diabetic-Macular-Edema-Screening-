@@ -1,197 +1,254 @@
 # Artificial Intelligence System Design Project
 
-End-to-end project for diabetic retinopathy image preprocessing, multimodal model training, and diabetic macular edema (DME) inference.
+> **AI-Powered Diabetic Retinopathy & DME Screening Platform**  
+> *End-to-end solution: ML Models → Backend API → Mobile App*
 
-This repository is organized to support three stages:
-1. Data exploration and preprocessing experiments.
-2. Model training and benchmarking (MobileNet + EfficientNet variants).
-3. Deployment-oriented inference and model artefact conversion.
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter-3.5+-02569B?logo=flutter)](https://flutter.dev)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?logo=fastapi)](https://fastapi.tiangolo.com)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C?logo=pytorch)](https://pytorch.org)
 
-## Repository Structure
+---
+
+## 📋 Table of Contents
+
+- [Project Overview](#-project-overview)
+- [System Architecture](#️-system-architecture)
+- [Repository Structure](#️-repository-structure)
+- [Project Navigation](#-project-navigation)
+- [Quick Start](#-quick-start)
+- [Integration Flow](#-integration-flow)
+- [Contributing](#-contributing)
+- [License & Disclaimer](#-license--disclaimer)
+
+---
+
+##  Project Overview
+
+### The Problem
+Diabetic Retinopathy (DR) and Diabetic Macular Edema (DME) are leading causes of preventable blindness worldwide. Early detection through retinal screening can prevent vision loss, but access to specialist ophthalmologists is limited in many regions.
+
+### Our Solution
+A complete, offline-capable screening system that:
+
+**Detects DME** using EfficientNet-based feature extraction  
+**Grades DR severity** (5-class: No DR → Proliferative DR) using multimodal MobileNet  
+**Runs entirely on-device** via TensorFlow Lite for privacy and accessibility  
+**Syncs results** to a secure backend for clinical review and longitudinal tracking  
+**Provides clear, actionable recommendations** for patients and healthcare providers
+
+### Key Features
+
+| Feature | Description |
+|---------|-------------|
+| **Two-Stage AI Pipeline** | DME detection → DR severity classification |
+| **Offline-First Mobile App** | Works without internet; syncs when connected |
+| **Secure Backend** | JWT auth, encrypted storage, audit trails |
+| **Explainable AI** | Grad-CAM visualizations for clinical trust |
+| **Low-Resource Optimized** | Quantized TFLite models for edge devices |
+
+
+
+## System Architecture
+```text
+┌─────────────────────────────────────────────────────────────┐
+│                    Mobile App (Flutter)                     │
+├─────────────────────────────────────────────────────────────┤
+│  • Camera/Gallery image capture                             │
+│  • On-device TFLite inference:                              │
+│    ┌─────────────────────────────────┐                      │
+│    │ Stage 1: DME Detection          │                      │
+│    │ Model: efficientnet_extractor   │                      │
+│    │ Output: [No DME, DME] probs     │                      │
+│    └─────────────────────────────────┘                      │
+│                      ↓                                      │
+│    ┌─────────────────────────────────┐                      │
+│    │ Stage 2: DR Severity Grading    │                      │
+│    │ Model: mobilenet_multimodal     │                      │
+│    │ Input: Image + DME result       │                      │
+│    │ Output: [0,1,2,3,4] class probs │                      │
+│    └─────────────────────────────────┘                      │
+│  • Local storage (GetStorage)                               │
+│  • Background sync to backend                               │
+└─────────────────┬───────────────────────────────────────────┘
+                  │ HTTPS / JWT
+                  ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   Backend API (FastAPI)                     |
+├─────────────────────────────────────────────────────────────┤
+│  • User authentication & authorization (JWT)                │
+│  • Scan upload & metadata management                        │
+│  • MinIO object storage for images/results                  │
+│  • PostgreSQL for structured data                           │
+│  • Redis for token caching & rate limiting                  │
+│  • Email notifications (Resend/SMTP)                        │
+└─────────────────┬───────────────────────────────────────────┘
+                  │
+                  ▼
+┌─────────────────────────────────────────────────────────────┐
+│                ML Model Training Pipeline                   │
+├─────────────────────────────────────────────────────────────┤
+│  • Data preprocessing & augmentation                        │
+│  • Model training: MobileNetV2, EfficientNet-B0/B2          │
+│  • Multimodal fusion (image + clinical features)            │
+│  • Export to ONNX → TensorFlow Lite                         │
+│  • Model versioning & artifact management                   │
+└─────────────────────────────────────────────────────────────┘
+
+```
+
+# Repository Structure
 
 ```text
-.
+Artificial-Intelligence-System-Design-Project/
 ├── README.md
-├── Pre-Processing/
-│   ├── eda-diabetic-retinopathy.ipynb
-│   ├── image-compression-and-grayscale.ipynb
-│   └── README.md
-├── Model_Training/
-│   ├── aisd-group-3-baslinemodels.ipynb
-│   ├── aisd-group-3-baslinemodels-1.ipynb
-│   ├── aisd-group-3-baslinemodels-2.ipynb
-│   ├── multimodal-benchmark-efficientnet-mobilenetv3.ipynb
-│   ├── benchmark_results.csv
-│   ├── MobileNet/
-│   │   ├── aisd-group-3-baseline-reproducible_MobileV2net.ipynb
-│   │   ├── *_best.pth
-│   │   ├── mobilenet_multimodal_tflite/
-│   │   └── README.md
-│   ├── MultiModalEfficientNet_B0/
-│   │   ├── MultiModalEfficientNet_B0.ipynb
-│   │   ├── *_best.pth
-│   │   └── README.md
-│   └── README.md
-└── DME prediction LAB/
-    ├── predict_dme.py
-    ├── dme-boosting-final.ipynb
-    ├── dme-explainability.ipynb
-    ├── dme_model_artefacts/
-    │   ├── Converter.ipynb
-    │   ├── metadata.json
-    │   ├── *.pt / *.joblib
-    │   ├── efficientnet_tflite/
-    │   ├── mobilenet_tflite/
-    │   └── README.md
-    ├── IMG for README/
-    │   └── README.md
-    └── README.md
+├── ml-model/                           # Machine Learning Branch
+│   ├── Pre-Processing/                 # EDA, compression, grayscale conversion
+│   ├── Model_Training/                 # Baseline & multimodal training notebooks
+│   │   ├── MobileNet/                  # MobileNetV2 multimodal models
+│   │   └── MultiModalEfficientNet_B0/  # EfficientNet-B0 variants
+│   │       └── benchmark_results.csv   # Performance comparisons
+│   └── DME prediction LAB/             # Inference CLI, TFLite conversion
+│       ├── predict_dme.py              # Command-line inference script
+│       └── dme_model_artefacts/        # Trained weights, scalers, converters
+├── backend/                            # FastAPI Backend Branch
+│   ├── api/
+│   │   ├── main.py                     # App entry point
+│   │   ├── routers/authentication.py   # Auth endpoints
+│   │   ├── services/authentication.py  # Business logic
+│   │   ├── database/models/            # SQLModel definitions
+│   │   └── utils/email.py              # Transactional email service
+│   ├── alembic/                        # Database migrations
+│   ├── Dockerfile & docker-compose.yaml # Container setup
+│   └── .env.example                    # Configuration template
+└── mobile-app/                         # Flutter Mobile Branch
+    ├── lib/
+    │   ├── app/modules/                # Feature screens (auth, scan, history)
+    │   ├── app/services/               # ML inference, API client, storage
+    │   └── main.dart                   # App entry point
+    └── assets/
+        └── model/                      # TFLite models (add your .tflite files)
 ```
 
-## What Is Included
+## Project Navigation
 
-- Jupyter notebooks for EDA, preprocessing, baseline modeling, and multimodal benchmarking.
-- Trained model checkpoints (`.pth`, `.pt`) and classical ML artefacts (`.joblib`).
-- An inference CLI script (`predict_dme.py`) for single-image DME prediction.
-- ONNX/TFLite conversion assets for deployment experiments.
+This is a multi-component project. Choose your entry point below:
 
-## Prerequisites
+| Module | Purpose | Key Technologies | Documentation |
+|--------|---------|------------------|---------------|
+| **[ ML Model](./ml-model/README.md)** | Data prep, training, model export | PyTorch, ONNX, TFLite, XGBoost | [View ML README →](./ml-model/README.md) |
+| **[ Backend](./backend/README.md)** | User auth, API, storage, email | FastAPI, PostgreSQL, Redis, MinIO, Docker | [View Backend README →](./backend/README.md) |
+| **[Mobile App](./mobile-app/README.md)** | On-device inference, UI, sync | Flutter, TFLite, Hive, Image Picker | [View Mobile README →](./mobile-app/README.md) |
 
-- Python 3.9+ (3.10 recommended)
-- pip
-- Optional GPU support for faster feature extraction with PyTorch
+### 🔹 Start Here: Choose Your Path
 
-## Environment Setup
+| If you want to... | Go to | Read First |
+|------------------|-------|------------|
+| **Train or evaluate models** | [`ml-model/`](./ml-model/README.md) | `Pre-Processing/README.md` |
+| **Deploy or extend the API** | [`backend/`](./backend/README.md) | `api/README.md` |
+| **Build or customize the mobile app** | [`mobile-app/`](./mobile-app/README.md) | `lib/app/services/README.md` |
+| **Run end-to-end testing** | See [Integration Flow](#-integration-flow) | This README |
 
-From the repository root:
+---
+
+##  Quick Start
+
+### Option A: Run the Mobile App (Fastest Validation)
 
 ```bash
+# 1. Clone and navigate to mobile app
+git clone <repo-url>
+cd Artificial-Intelligence-System-Design-Project/mobile-app
+
+# 2. Add your TFLite models to assets/model/
+#    - efficientnet_extractor_float32.tflite
+#    - mobilenet_multimodal_float32.tflite
+
+# 3. Install dependencies & run
+flutter pub get
+flutter run
+```
+### Option B: Full Local Stack (Dev Environment)
+```bash
+# 1. Start backend services (PostgreSQL, Redis, MinIO)
+cd Artificial-Intelligence-System-Design-Project/backend
+docker compose up --build -d
+
+# 2. Verify API is running
+curl http://localhost:8000/api/health
+# → {"status": "ok", "version": "1.0.0"}
+
+# 3. Run mobile app (connects to local backend)
+cd ../mobile-app
+# Update lib/app/services/api_service.dart:
+#   const baseUrl = 'http://10.0.2.2:8000/api'; // Android emulator
+flutter run
+```
+### Option C: Test ML Inference Only
+cd Artificial-Intelligence-System-Design-Project/ml-model
+```bash
+# Setup environment
 python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+# Run DME prediction on a test image
+python "DME prediction LAB/predict_dme.py" \
+  "Pre-Processing/sample_retinal.jpg" \
+  --verbose --save_result output.json
 ```
 
-Activate the environment:
-
-```bash
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
+# Integration Flow
+End-to-End User Journey
+```text
+graph LR
+    A[Patient opens app] --> B[Sign in / Register]
+    B --> C[Capture retinal image]
+    C --> D[On-device DME inference]
+    D --> E{DME detected?}
+    E -->|Yes| F[Run DR severity grading]
+    E -->|No| G[Still run DR grading<br/>(DME is subset of DR)]
+    F --> H[Display results + recommendations]
+    G --> H
+    H --> I[Save locally]
+    I --> J{Online?}
+    J -->|Yes| K[Upload to backend]
+    J -->|No| L[Queue for later sync]
 ```
 
-```bash
-# macOS/Linux
-source .venv/bin/activate
+# Contributing
+We welcome contributions! Please follow these guidelines:
+Branch Strategy
 ```
-
-Install required packages used by the inference pipeline and notebooks:
-
-```bash
-pip install --upgrade pip
-pip install numpy pillow joblib torch torchvision timm xgboost onnx onnx2tf jupyter
+main          ← Production-ready code
+├── ml-model  ← Model training & export 
+├── backend   ← API & infrastructure 
+└── mobile-app ← Flutter app 
 ```
+## License & Disclaimer
 
-Notes:
-- `xgboost` is required because `predict_dme.py` loads `final_xgb.joblib`.
-- `onnx2tf` is only required for conversion workflows (not basic inference).
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
-## Quick Start: Run DME Inference
+###  MEDICAL DISCLAIMER
 
-The fastest way to validate this repository is to run inference with the provided artefacts.
+**This software is for screening support only and does not constitute a medical diagnosis.**
 
-From repository root:
+- All results must be reviewed by qualified healthcare professionals.
+- Users should consult their physician for medical advice.
+- Do not delay seeking professional medical advice based on app results.
+- The developers assume no liability for clinical outcomes.
 
-```bash
-python "DME prediction LAB/predict_dme.py" "path/to/retinal_image.jpg"
-```
+##  Support & Contact
 
-Optional flags:
+-  **Bug Reports**: [GitHub Issues](../../issues) ↗
+-  **Discussions**: [GitHub Discussions](../../discussions) ↗
+-  **Email**: [group3-team@institution.edu](mailto:group3-team@institution.edu) ↗
 
-```bash
-# Use a specific classifier head
-python "DME prediction LAB/predict_dme.py" "path/to/image.jpg" --model svm
 
-# Show detailed per-model probabilities
-python "DME prediction LAB/predict_dme.py" "path/to/image.jpg" --verbose
+---
 
-# Save structured JSON output
-python "DME prediction LAB/predict_dme.py" "path/to/image.jpg" --save_result result.json
+## Acknowledgements
 
-# Override artefact directory if needed
-python "DME prediction LAB/predict_dme.py" "path/to/image.jpg" --artefacts "DME prediction LAB/dme_model_artefacts"
-```
-
-## Inference Pipeline Details
-
-`predict_dme.py` performs the following steps:
-1. Loads metadata and all trained artefacts from `DME prediction LAB/dme_model_artefacts/`.
-2. Extracts deep features from two backbones:
-   - EfficientNet-B2 multi-scale extractor (`520` features)
-   - MobileNetV2 extractor (`1280` features)
-3. Concatenates features (`1800` total), applies scaler, then PCA reduction.
-4. Runs three classifiers (`SVM`, `LR`, `XGB`) plus `soft_vote` aggregation.
-5. Applies model-specific thresholds from `metadata.json` and prints final prediction.
-
-Current metadata summary (from `metadata.json`):
-- Best model: `soft_vote`
-- Best DME F1: `0.8026`
-- ROC-AUC: `0.9521`
-- Input image size: `288 x 288`
-
-## Notebook Workflow (Suggested Order)
-
-1. `Pre-Processing/eda-diabetic-retinopathy.ipynb`
-2. `Pre-Processing/image-compression-and-grayscale.ipynb`
-3. `Model_Training/aisd-group-3-baslinemodels.ipynb` (and variant notebooks)
-4. `Model_Training/multimodal-benchmark-efficientnet-mobilenetv3.ipynb`
-5. `DME prediction LAB/dme-boosting-final.ipynb`
-6. `DME prediction LAB/dme-explainability.ipynb`
-7. `DME prediction LAB/dme_model_artefacts/Converter.ipynb` (ONNX/TFLite conversion)
-
-## Conversion Notes (ONNX/TFLite)
-
-- Conversion logic is in `DME prediction LAB/dme_model_artefacts/Converter.ipynb`.
-- The notebook exports backbone extractors to ONNX and then converts to TFLite.
-- Existing conversion outputs are already committed in:
-  - `efficientnet_tflite/`
-  - `mobilenet_tflite/`
-
-## Important Path Notes
-
-- Some directories contain spaces, such as `DME prediction LAB/` and `IMG for README/`.
-- Always quote file paths in shell commands when working across platforms.
-
-## Reproducibility Notes
-
-- Use the provided artefact files exactly as shipped when reproducing inference results.
-- Keep `metadata.json`, extractor weights, scaler/PCA, and classifier files in sync.
-- If you regenerate any model artefact, update related notebooks and metadata together.
-
-## Limitations
-
-- No single lockfile (`requirements.txt` or `environment.yml`) is currently included.
-- Dataset files are not stored in this repository.
-- Notebook outputs may vary across hardware/software versions.
-
-## Troubleshooting
-
-- `Image not found`:
-  - Confirm the image path exists and is quoted if it includes spaces.
-- `Artefacts directory not found`:
-  - Verify `--artefacts` points to `DME prediction LAB/dme_model_artefacts`.
-- `ModuleNotFoundError`:
-  - Reinstall missing dependencies in the active virtual environment.
-- CUDA/GPU issues:
-  - The script automatically falls back to CPU when CUDA is unavailable.
-
-## Folder-Level Documentation
-
-Additional details are available in:
-- `Pre-Processing/README.md`
-- `Model_Training/README.md`
-- `Model_Training/MobileNet/README.md`
-- `Model_Training/MultiModalEfficientNet_B0/README.md`
-- `DME prediction LAB/README.md`
-- `DME prediction LAB/dme_model_artefacts/README.md`
-- `DME prediction LAB/IMG for README/README.md`
-
-## License and Usage
-
-No explicit license file is currently included in the repository. If this project will be distributed publicly, add a `LICENSE` file and usage/citation policy.
+- [EyePACS](https://www.eyepacs.com) ↗ for retinal imaging standards
+- TensorFlow Lite, PyTorch, and FastAPI communities
+- Our Prof Carine and TAs
