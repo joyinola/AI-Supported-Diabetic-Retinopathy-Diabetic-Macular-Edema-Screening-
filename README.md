@@ -136,17 +136,17 @@ This is a multi-component project. Choose your entry point below:
 
 | Module | Purpose | Key Technologies | Documentation |
 |--------|---------|------------------|---------------|
-| **[ ML Model](./ml-model/README.md)** | Data prep, training, model export | PyTorch, ONNX, TFLite, XGBoost | [View ML README →](./ml-model/README.md) |
-| **[ Backend](./backend/README.md)** | User auth, API, storage, email | FastAPI, PostgreSQL, Redis, MinIO, Docker | [View Backend README →](./backend/README.md) |
-| **[Mobile App](./mobile-app/README.md)** | On-device inference, UI, sync | Flutter, TFLite, Hive, Image Picker | [View Mobile README →](./mobile-app/README.md) |
+| **[ ML Model](../../tree/ML-Model)** | Data prep, training, model export | PyTorch, ONNX, TFLite, XGBoost | [View Branch →](../../tree/ML-Model) |
+| **[ Backend](../../tree/Backend)** | User auth, API, storage, email | FastAPI, PostgreSQL, Redis, MinIO, Docker | [View Backend README →](../../tree/Backend) |
+| **[Mobile App](../../tree/Mobile-App)** | On-device inference, UI, sync | Flutter, TFLite, Hive, Image Picker | [View Mobile README →](../../tree/Mobile-App) |
 
 ### 🔹 Start Here: Choose Your Path
 
 | If you want to... | Go to | Read First |
 |------------------|-------|------------|
-| **Train or evaluate models** | [`ml-model/`](https://github.com/AI-Solution-to-African-s-Low-Resource/Artificial-Intelligence-System-Design-Project-/tree/ML-Model) | `Pre-Processing/README.md` |
-| **Deploy or extend the API** | [`backend/`](https://github.com/AI-Solution-to-African-s-Low-Resource/Artificial-Intelligence-System-Design-Project-/tree/Backend) | `api/README.md` |
-| **Build or customize the mobile app** | [`mobile-app/`](https://github.com/AI-Solution-to-African-s-Low-Resource/Artificial-Intelligence-System-Design-Project-/tree/Mobile-APP) | `lib/app/services/README.md` |
+| **Train or evaluate models** | [`ml-model/`](../../tree/ML-Model) | `Pre-Processing/README.md` |
+| **Deploy or extend the API** | [`backend/`](../../tree/Backend) | `api/README.md` |
+| **Build or customize the mobile app** | [`mobile-app/`](../../tree/Mobile-App) | `lib/app/services/README.md` |
 | **Run end-to-end testing** | See [Integration Flow](#-integration-flow) | This README |
 
 ---
