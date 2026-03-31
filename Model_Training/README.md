@@ -18,3 +18,9 @@ This folder contains training and benchmarking work for baseline and multimodal 
 ## Notes
 - This directory is focused on model development and comparative evaluation.
 - Trained weights and conversion outputs are stored in the respective subfolders.
+
+## Suggested Run Flow
+1. Run baseline notebooks to reproduce starting metrics.
+2. Run multimodal benchmark notebook for comparative analysis.
+3. Inspect `benchmark_results.csv` to summarize final trade-offs.
+4. Continue into model-specific subfolders for architecture-focused experiments.

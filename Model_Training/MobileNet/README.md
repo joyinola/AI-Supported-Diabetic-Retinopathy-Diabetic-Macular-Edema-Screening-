@@ -15,3 +15,8 @@ This folder contains MobileNet-focused training notebooks, saved checkpoints, an
 ## Notes
 - Checkpoint names indicate the image preprocessing variant used during training.
 - The TFLite directory contains exported artifacts for deployment experiments.
+
+## Suggested Usage
+1. Start with `aisd-group-3-baseline-reproducible_MobileV2net.ipynb` to reproduce training.
+2. Compare checkpoint performance across RGB, grayscale, and compressed+grayscale variants.
+3. Use `mobilenet_multimodal_tflite/` artefacts for mobile/deployment testing.

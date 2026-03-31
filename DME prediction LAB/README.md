@@ -12,3 +12,13 @@ This folder contains the end-to-end deliverables for diabetic macular edema (DME
 ## Notes
 - Keep large binary artefacts in `dme_model_artefacts/`.
 - Use notebooks for analysis and the Python script for reproducible execution.
+
+## Recommended Execution Order
+1. `dme-boosting-final.ipynb`
+2. `dme-explainability.ipynb`
+3. `predict_dme.py` for command-line inference
+
+## Quick Inference Command
+```bash
+python "DME prediction LAB/predict_dme.py" "path/to/retinal_image.jpg"
+```
