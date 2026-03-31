@@ -31,11 +31,11 @@ Diabetic Retinopathy (DR) and Diabetic Macular Edema (DME) are leading causes of
 ### Our Solution
 A complete, offline-capable screening system that:
 
-**Detects DME** using EfficientNet-based feature extraction  
-**Grades DR severity** (5-class: No DR → Proliferative DR) using multimodal MobileNet  
-**Runs entirely on-device** via TensorFlow Lite for privacy and accessibility  
-**Syncs results** to a secure backend for clinical review and longitudinal tracking  
-**Provides clear, actionable recommendations** for patients and healthcare providers
+- **Detects DME** using EfficientNet-based feature extraction  
+- **Grades DR severity** (5-class: No DR → Proliferative DR) using multimodal MobileNet  
+- **Runs entirely on-device** via TensorFlow Lite for privacy and accessibility  
+- **Syncs results** to a secure backend for clinical review and longitudinal tracking  
+- **Provides clear, actionable recommendations** for patients and healthcare providers
 
 ### Key Features
 
